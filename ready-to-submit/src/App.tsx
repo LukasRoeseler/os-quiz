@@ -552,6 +552,11 @@ function ResultView({ answers, onRestart }: { answers: Answers; onRestart: () =>
   }, [r.decision]);
 
   const links = r.out.filter((x) => x.link).map((x) => x.link!);
+  const outLinks = links.length ? links : r.out.some((x) => x.topic === 'Article type') ? [] : [{ href: URLS.partners, text: 'Other replication journals' }];
+  const kind = kindOf(answers);
+  const checklist = visibleQuestions(answers)
+    .map((q) => ({ topic: q.topic, v: verdictOf(q, answers[q.id], kind) }))
+    .filter((x): x is { topic: string; v: Verdict } => !!x.v);
 
   return (
     <div className="mx-auto w-full max-w-[1060px] px-4 pb-14 pt-8 sm:px-6 sm:pt-12">
@@ -566,6 +571,33 @@ function ResultView({ answers, onRestart }: { answers: Answers; onRestart: () =>
             <p className="mt-3 text-[18px] leading-[1.45] text-[var(--ink-soft)]">{d.sub(r.must.length)}</p>
           </div>
 
+          {/* the one thing to do next, right under the verdict */}
+          {(r.decision === 'ready' || r.decision === 'inquiry' || (r.decision === 'out' && outLinks.length > 0)) && (
+            <div className="r-in mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" style={{ '--d': '800ms' } as CSSProperties}>
+              {r.decision === 'ready' && (
+                <a className="btn-primary" href={URLS.portal} target="_blank" rel="noreferrer">
+                  Submit your manuscript <ExternalLink size={18} />
+                </a>
+              )}
+              {r.decision === 'inquiry' && (
+                <a className="btn-primary" href={URLS.inquiry} target="_blank" rel="noreferrer">
+                  Send a pre-submission inquiry <ExternalLink size={18} />
+                </a>
+              )}
+              {r.decision === 'inquiry' && (
+                <span className="flex items-center gap-1.5 self-center text-[14.5px] text-[var(--muted)]">
+                  <Mail size={15} /> or e-mail <a href={`mailto:${URLS.contact}`}>{URLS.contact}</a>
+                </span>
+              )}
+              {r.decision === 'out' &&
+                outLinks.map((l) => (
+                  <a key={l.href} className="btn-primary" href={l.href} target="_blank" rel="noreferrer">
+                    {l.text} <ExternalLink size={18} />
+                  </a>
+                ))}
+            </div>
+          )}
+
           <div className="mt-6 space-y-6">
             {r.decision === 'out' && <Block v="out" title="Why" items={r.out} delay={850} />}
             {r.decision === 'inquiry' && <Block v="ask" title="Worth checking with the editors" items={r.ask} delay={850} />}
@@ -573,18 +605,22 @@ function ResultView({ answers, onRestart }: { answers: Answers; onRestart: () =>
               <>
                 <Block v="must" title="Fix before submitting" items={r.must} delay={950} />
                 <Block v="later" title="Quick to add" items={r.later} delay={1050} />
-                {r.good.length > 0 && (
-                  <div className="r-in" style={{ '--d': '1150ms' } as CSSProperties}>
-                    <BlockTitle v="ok" title="Already in good shape" />
-                    <div className="flex flex-wrap gap-1.5">
-                      {r.good.map((g) => (
-                        <span key={g} className="pill" style={{ background: V.ok.bg, color: V.ok.c, borderColor: 'transparent' }}>
-                          <Check size={13} strokeWidth={3} /> {g}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <div className="r-in" style={{ '--d': '1150ms' } as CSSProperties}>
+                  <div className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Checklist</div>
+                  <ul className="m-0 grid list-none gap-x-6 gap-y-1.5 rounded-[var(--radius)] border border-[var(--rule)] bg-white p-4 sm:grid-cols-2">
+                    {checklist.map((c) => {
+                      const vm = V[c.v];
+                      return (
+                        <li key={c.topic} className="flex items-center gap-2.5 text-[15px] text-[var(--ink)]">
+                          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full text-white" style={{ background: vm.c }} title={vm.label}>
+                            <vm.icon size={12} strokeWidth={3.2} />
+                          </span>
+                          {c.topic}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
                 {(r.kind === 'rep' || r.kind === 'repro' || r.kind === 'review' || r.kind === 'meta') && <BadgeBoard answers={answers} />}
                 {r.decision !== 'inquiry' && (
                   <div className="r-in rounded-[var(--radius)] border border-[var(--rule)] bg-[var(--bg-alt)] p-4 sm:p-5" style={{ '--d': '1250ms' } as CSSProperties}>
@@ -608,24 +644,14 @@ function ResultView({ answers, onRestart }: { answers: Answers; onRestart: () =>
 
           <div className="r-in mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" style={{ '--d': '1350ms' } as CSSProperties}>
             {r.decision === 'ready' && (
-              <>
-                <a className="btn-primary" href={URLS.portal} target="_blank" rel="noreferrer">
-                  Submit your manuscript <ExternalLink size={18} />
-                </a>
-                <a className="btn-secondary" href={URLS.submissions} target="_blank" rel="noreferrer">
-                  Submission guidelines <ExternalLink size={18} />
-                </a>
-              </>
+              <a className="btn-secondary" href={URLS.submissions} target="_blank" rel="noreferrer">
+                Submission guidelines <ExternalLink size={18} />
+              </a>
             )}
             {r.decision === 'inquiry' && (
-              <>
-                <a className="btn-primary" href={URLS.inquiry} target="_blank" rel="noreferrer">
-                  Send a pre-submission inquiry <ExternalLink size={18} />
-                </a>
-                <a className="btn-secondary" href={URLS.portal} target="_blank" rel="noreferrer">
-                  Submission portal <ExternalLink size={18} />
-                </a>
-              </>
+              <a className="btn-secondary" href={URLS.portal} target="_blank" rel="noreferrer">
+                Submission portal <ExternalLink size={18} />
+              </a>
             )}
             {r.decision === 'notready' && (
               <>
@@ -637,21 +663,10 @@ function ResultView({ answers, onRestart }: { answers: Answers; onRestart: () =>
                 </a>
               </>
             )}
-            {r.decision === 'out' &&
-              (links.length ? links : r.out.some((x) => x.topic === 'Article type') ? [] : [{ href: URLS.partners, text: 'Other replication journals' }]).map((l) => (
-                <a key={l.href} className="btn-primary" href={l.href} target="_blank" rel="noreferrer">
-                  {l.text} <ExternalLink size={18} />
-                </a>
-              ))}
             <button className="btn-secondary" onClick={onRestart}>
               <RotateCcw size={18} /> Check again
             </button>
           </div>
-          {r.decision === 'inquiry' && (
-            <p className="r-in mt-3 flex items-center gap-1.5 text-[14.5px] text-[var(--muted)]" style={{ '--d': '1400ms' } as CSSProperties}>
-              <Mail size={15} /> or e-mail <a href={`mailto:${URLS.contact}`}>{URLS.contact}</a>
-            </p>
-          )}
         </div>
       </div>
     </div>
