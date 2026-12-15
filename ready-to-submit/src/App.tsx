@@ -313,7 +313,12 @@ export default function App() {
                               </span>
                               <span>
                                 <b>{vm.label}</b>
-                                {o.fb && <span className="block font-normal text-[var(--ink-soft)]">{o.fb}</span>}
+                                {o.fb && (
+                                  <span className="block font-normal text-[var(--ink-soft)]">
+                                    {o.fb}
+                                    {o.link && <span className="font-semibold text-[var(--accent-deep)]"> {o.link.href.replace(/^https?:\/\//, '')}</span>}
+                                  </span>
+                                )}
                               </span>
                             </span>
                           )}
@@ -391,13 +396,13 @@ function TopBar({
   progress: ReactNode;
 }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--rule)] bg-white/95 backdrop-blur">
+    <header className="topbar sticky top-0 z-30">
       <div className="mx-auto flex h-14 max-w-[1060px] items-center gap-3 px-4 sm:h-16 sm:px-6">
         <button onClick={onHome} className="flex items-center gap-3" aria-label="Start">
           <img src="./r2-logo.png" alt="Replication Research" className="h-7 w-auto sm:h-8" />
         </button>
-        <span className="hidden h-6 w-px bg-[var(--rule)] sm:block" />
-        <span className="hidden text-[15px] font-semibold text-[var(--ink-soft)] sm:block">Ready to Submit?</span>
+        <span className="hidden h-6 w-px bg-white/20 sm:block" />
+        <span className="hidden text-[15px] font-semibold text-white/85 sm:block">Ready to Submit?</span>
         <div className="ml-auto">{shelf}</div>
         <button className="icon-btn" onClick={onMute} aria-label={muted ? 'Sound on' : 'Sound off'}>
           {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
@@ -705,7 +710,17 @@ function Block({ v, title, items, delay }: { v: Verdict; title: string; items: I
             style={{ borderColor: vm.c }}
           >
             <div className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-[var(--muted)]">{it.topic}</div>
-            <div className="mt-0.5 text-[16px] leading-snug text-[var(--ink)]">{it.text}</div>
+            <div className="mt-0.5 text-[16px] leading-snug text-[var(--ink)]">
+              {it.text}
+              {it.link && (
+                <>
+                  {' '}
+                  <a href={it.link.href} target="_blank" rel="noreferrer" className="font-semibold">
+                    {it.link.href.replace(/^https?:\/\//, '')}
+                  </a>
+                </>
+              )}
+            </div>
           </div>
         ))}
       </div>

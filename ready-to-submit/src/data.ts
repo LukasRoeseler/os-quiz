@@ -123,7 +123,7 @@ export const QUESTIONS: Question[] = [
       {
         label: 'Economics',
         verdict: 'out',
-        fb: 'Economics replications go to our partner journal JCRE.',
+        fb: 'Economics replications go to our partner journal JCRE:',
         link: { href: URLS.jcre, text: 'Go to JCRE' },
       },
       {

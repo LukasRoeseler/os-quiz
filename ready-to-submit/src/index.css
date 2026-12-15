@@ -48,6 +48,25 @@ button {
   padding: 0;
 }
 
+/* ───────── dark header (the R2 logo is light) ───────── */
+.topbar {
+  background: #1c2733;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 6px 18px rgba(28, 39, 51, 0.18);
+}
+.topbar .icon-btn {
+  color: rgba(255, 255, 255, 0.8);
+}
+.topbar .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.topbar .seg {
+  background: rgba(255, 255, 255, 0.14);
+}
+.topbar .seg.cur {
+  background: #5fc3e6;
+}
+
 /* ───────── buttons ───────── */
 .btn-primary,
 .btn-secondary {
