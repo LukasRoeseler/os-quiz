@@ -8,7 +8,7 @@ manuscript still needs before you submit it to [Replication Research](https://re
 ## How it decides
 
 The questions follow the [R2 author guidelines](https://replicationresearch.org/about/submissions/) and adapt to the
-article type (replication, reproduction, review/meta-analysis, methods/tutorial). Every answer gets one of five verdicts:
+article type (replication, reproduction, review/meta-analysis, original study about replication, non-empirical methods/perspective/tutorial). Every answer gets one of five verdicts:
 
 | Verdict | Meaning | Examples |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ article type (replication, reproduction, review/meta-analysis, methods/tutorial)
 | Add before submitting | required, but quick to add | AI use statement, CRediT, Social Impact & Responsibility section, Closed Data Statement |
 | Must fix | hard requirement | no preprint, data only “on request”, no reproduction instructions, undisclosed deviations |
 | Check with the editors | unclear fit | unpublished original, field not covered, methods piece for one field only |
-| Out of scope | ends the check | brand-new study, economics (→ JCRE), reproduction by the original authors |
+| Out of scope | ends the check | work not about repeating research, economics (→ JCRE), reproduction by the original authors |
 
 The final decision is the strongest verdict: **Out of scope, sorry!** › **Do a pre-submission inquiry** › **Not ready – yet** › **Ready to submit!**
 

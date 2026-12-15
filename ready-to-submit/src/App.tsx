@@ -197,7 +197,7 @@ export default function App() {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (screen === 'start' && e.key === 'Enter') return start();
     if (screen !== 'quiz' || !q) return;
-    const n = Number(e.key) || 'abcde'.indexOf(e.key.toLowerCase()) + 1;
+    const n = Number(e.key) || 'abcdef'.indexOf(e.key.toLowerCase()) + 1;
     if (q.options && n >= 1 && n <= q.options.length) pick(n - 1);
     else if (q.multi && n >= 1 && n <= items.length) toggle(items[n - 1].id);
     else if (e.key === 'Enter') {
@@ -302,7 +302,7 @@ export default function App() {
                         style={{ '--d': `${80 + i * 55}ms`, '--vc': vm.c, '--vbg': vm.bg } as CSSProperties}
                         onClick={() => (picked === i ? advance() : pick(i))}
                       >
-                        <span className="opt-key">{'ABCDE'[i]}</span>
+                        <span className="opt-key">{'ABCDEF'[i]}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[17px] font-semibold leading-snug sm:text-[18px]">{o.label}</span>
                           {o.sub && <span className="mt-0.5 block text-[14.5px] leading-snug text-[var(--muted)]">{o.sub}</span>}
@@ -588,7 +588,7 @@ function ResultView({ answers, onRestart }: { answers: Answers; onRestart: () =>
                     </div>
                   </div>
                 )}
-                {(r.kind === 'rep' || r.kind === 'repro' || r.kind === 'review') && <BadgeBoard answers={answers} />}
+                {(r.kind === 'rep' || r.kind === 'repro' || r.kind === 'review' || r.kind === 'meta') && <BadgeBoard answers={answers} />}
                 {r.decision !== 'inquiry' && (
                   <div className="r-in rounded-[var(--radius)] border border-[var(--rule)] bg-[var(--bg-alt)] p-4 sm:p-5" style={{ '--d': '1250ms' } as CSSProperties}>
                     <div className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">When you click “submit”</div>
@@ -626,7 +626,7 @@ function ResultView({ answers, onRestart }: { answers: Answers; onRestart: () =>
               </a>
             )}
             {r.decision === 'out' &&
-              (links.length ? links : [{ href: URLS.partners, text: 'Other replication journals' }]).map((l) => (
+              (links.length ? links : r.out.some((x) => x.topic === 'Article type') ? [] : [{ href: URLS.partners, text: 'Other replication journals' }]).map((l) => (
                 <a key={l.href} className="btn-primary" href={l.href} target="_blank" rel="noreferrer">
                   {l.text} <ExternalLink size={18} />
                 </a>

@@ -10,7 +10,7 @@
  *   out   – out of scope (ends the check)
  */
 export type Verdict = 'ok' | 'later' | 'must' | 'ask' | 'out';
-export type Kind = 'rep' | 'repro' | 'review' | 'methods';
+export type Kind = 'rep' | 'repro' | 'review' | 'meta' | 'methods';
 
 export interface Option {
   label: string;
@@ -59,7 +59,9 @@ export interface Question {
   multi?: MultiItem[];
 }
 
-const empirical = (k?: Kind) => k === 'rep' || k === 'repro' || k === 'review';
+const empirical = (k?: Kind) => k === 'rep' || k === 'repro' || k === 'review' || k === 'meta';
+/** studies with their own design: preregistration applies */
+const ownDesign = (k?: Kind) => k === 'rep' || k === 'repro' || k === 'meta';
 const study = (k?: Kind) => k === 'rep' || k === 'repro';
 
 export const URLS = {
@@ -87,12 +89,23 @@ export const QUESTIONS: Question[] = [
         kind: 'review',
         fb: 'Meta-analyse the original effects alongside the replications.',
       },
-      { label: 'A methods piece or tutorial', sub: 'About how to replicate', verdict: 'ok', kind: 'methods' },
       {
-        label: 'A brand-new study',
-        sub: 'First test of a new question',
+        label: 'An original study about replication',
+        sub: 'e.g. metascience, a survey on replication practice',
+        verdict: 'ok',
+        kind: 'meta',
+      },
+      {
+        label: 'A methods, perspective or tutorial piece',
+        sub: 'Non-empirical, about repeating research',
+        verdict: 'ok',
+        kind: 'methods',
+      },
+      {
+        label: 'Something else',
+        sub: 'Not about repeating research',
         verdict: 'out',
-        fb: 'R2 publishes work that repeats previously published research. A first test of a new question is not a fit.',
+        fb: 'R2 publishes work about repeating research: replications, reproductions, and original or conceptual work on repeatability. Without that focus it isn’t a fit.',
       },
     ],
   },
@@ -268,7 +281,7 @@ export const QUESTIONS: Question[] = [
     id: 'prereg',
     topic: 'Preregistration',
     q: 'Was the study preregistered?',
-    when: study,
+    when: ownDesign,
     options: [
       { label: 'Yes', sub: 'Link in the manuscript, deviations explained', verdict: 'ok', badges: ['prereg'] },
       {
