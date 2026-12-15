@@ -175,8 +175,8 @@ export const QUESTIONS: Question[] = [
       { label: 'No, only replications', verdict: 'ok' },
       {
         label: 'Yes, original and replication studies together',
-        verdict: 'must',
-        fb: 'Original studies and replications can’t share one article. Split them.',
+        verdict: 'ask',
+        fb: 'Original and replication studies in one manuscript: send a pre-submission inquiry so the editors can advise.',
       },
     ],
   },
@@ -213,13 +213,7 @@ export const QUESTIONS: Question[] = [
     topic: 'Preprint',
     q: 'Is the manuscript on a preprint server, with a DOI?',
     options: [
-      { label: 'Yes', sub: 'PsyArXiv, OSF Preprints, arXiv, Zenodo …', verdict: 'ok' },
-      {
-        label: 'Yes, on a commercial platform',
-        sub: 'e.g. SSRN, Research Square',
-        verdict: 'must',
-        fb: 'Post it on a non-commercial server with a DOI (e.g. OSF Preprints, arXiv, Zenodo).',
-      },
+      { label: 'Yes', sub: 'PsyArXiv, OSF Preprints, arXiv, Zenodo, SSRN …', verdict: 'ok' },
       {
         label: 'Not yet',
         verdict: 'must',
