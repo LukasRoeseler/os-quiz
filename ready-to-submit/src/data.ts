@@ -67,6 +67,7 @@ const study = (k?: Kind) => k === 'rep' || k === 'repro';
 export const URLS = {
   submissions: 'https://replicationresearch.org/about/submissions/',
   inquiry: 'https://docs.google.com/forms/d/e/1FAIpQLScktynmACLlyYc7Ezp1dmcEWoyvr02Xy2D59F8o3JZyhCCaGw/viewform',
+  portal: 'https://ejournals.uni-muenster.de/replicationresearch/submission/wizard',
   contact: 'contact@replicationresearch.org',
   jcre: 'https://jcr-econ.org',
   partners: 'https://forrt.org/rjf/',
@@ -383,8 +384,13 @@ export type Decision = 'ready' | 'notready' | 'inquiry' | 'out';
 export interface Item {
   topic: string;
   text: string;
-  link?: { href: string; text: string };
+  link?: { href: string; text: string; inline?: string };
 }
+
+/** every hint that suggests an inquiry links straight to the form */
+const INQUIRY_LINK = { href: URLS.inquiry, text: 'Pre-submission inquiry form', inline: 'Open the inquiry form →' };
+const withLink = (it: Item): Item =>
+  !it.link && /pre-submission inquiry|ask the editors|check the fit/i.test(it.text) ? { ...it, link: INQUIRY_LINK } : it;
 
 export interface Result {
   decision: Decision;
@@ -406,8 +412,8 @@ export function evaluate(a: Answers): Result {
       const o = q.options[ans];
       if (o.verdict === 'ok') {
         r.good.push(q.topic);
-        if (o.fb) r.later.push({ topic: q.topic, text: o.fb });
-      } else r[o.verdict].push({ topic: q.topic, text: o.fb ?? '', link: o.link });
+        if (o.fb) r.later.push(withLink({ topic: q.topic, text: o.fb }));
+      } else r[o.verdict].push(withLink({ topic: q.topic, text: o.fb ?? '', link: o.link }));
     }
     if (q.multi && Array.isArray(ans)) {
       const missing = multiItems(q, k).filter((m) => !ans.includes(m.id));

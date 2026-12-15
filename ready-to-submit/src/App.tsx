@@ -608,19 +608,34 @@ function ResultView({ answers, onRestart }: { answers: Answers; onRestart: () =>
 
           <div className="r-in mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" style={{ '--d': '1350ms' } as CSSProperties}>
             {r.decision === 'ready' && (
-              <a className="btn-primary" href={URLS.submissions} target="_blank" rel="noreferrer">
-                Submission guidelines <ExternalLink size={18} />
-              </a>
+              <>
+                <a className="btn-primary" href={URLS.portal} target="_blank" rel="noreferrer">
+                  Submit your manuscript <ExternalLink size={18} />
+                </a>
+                <a className="btn-secondary" href={URLS.submissions} target="_blank" rel="noreferrer">
+                  Submission guidelines <ExternalLink size={18} />
+                </a>
+              </>
             )}
             {r.decision === 'inquiry' && (
-              <a className="btn-primary" href={URLS.inquiry} target="_blank" rel="noreferrer">
-                Send a pre-submission inquiry <ExternalLink size={18} />
-              </a>
+              <>
+                <a className="btn-primary" href={URLS.inquiry} target="_blank" rel="noreferrer">
+                  Send a pre-submission inquiry <ExternalLink size={18} />
+                </a>
+                <a className="btn-secondary" href={URLS.portal} target="_blank" rel="noreferrer">
+                  Submission portal <ExternalLink size={18} />
+                </a>
+              </>
             )}
             {r.decision === 'notready' && (
-              <a className="btn-primary" href={URLS.submissions} target="_blank" rel="noreferrer">
-                Read the guidelines <ExternalLink size={18} />
-              </a>
+              <>
+                <a className="btn-primary" href={URLS.submissions} target="_blank" rel="noreferrer">
+                  Read the guidelines <ExternalLink size={18} />
+                </a>
+                <a className="btn-secondary" href={URLS.portal} target="_blank" rel="noreferrer">
+                  Submission portal <ExternalLink size={18} />
+                </a>
+              </>
             )}
             {r.decision === 'out' &&
               (links.length ? links : r.out.some((x) => x.topic === 'Article type') ? [] : [{ href: URLS.partners, text: 'Other replication journals' }]).map((l) => (
@@ -708,7 +723,7 @@ function Block({ v, title, items, delay }: { v: Verdict; title: string; items: I
                 <>
                   {' '}
                   <a href={it.link.href} target="_blank" rel="noreferrer" className="font-semibold">
-                    {it.link.href.replace(/^https?:\/\//, '')}
+                    {it.link.inline ?? it.link.href.replace(/^https?:\/\//, '')}
                   </a>
                 </>
               )}
