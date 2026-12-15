@@ -13,8 +13,8 @@ article type (replication, reproduction, review/meta-analysis, original study ab
 | Verdict | Meaning | Examples |
 | --- | --- | --- |
 | Good | fine as it is | published original, preprint with DOI |
-| Add before submitting | required, but quick to add | AI use statement, CRediT, Social Impact & Responsibility section, Closed Data Statement |
-| Must fix | hard requirement | no preprint, data only “on request”, no reproduction instructions, undisclosed deviations |
+| Add before submitting | required, but quick to add | AI use statement, CRediT, Social Impact & Responsibility section, Closed Data Statement (data only on request for ethical/legal reasons) |
+| Must fix | hard requirement | no preprint, data “on request” without an ethical or legal reason, no reproduction instructions, undisclosed deviations |
 | Check with the editors | unclear fit | unpublished original, original and replication studies in one manuscript, field not covered, methods piece for one field only |
 | Out of scope | ends the check | work not about repeating research, economics (→ JCRE), reproduction by the original authors |
 

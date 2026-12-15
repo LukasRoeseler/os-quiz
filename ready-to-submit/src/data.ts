@@ -234,11 +234,11 @@ export const QUESTIONS: Question[] = [
         badges: ['data', 'materials', 'code'],
       },
       {
-        label: 'Data can’t be shared, everything else is open',
-        sub: 'privacy or ethics',
+        label: 'Data only on request – for ethical or legal reasons',
+        sub: 'e.g. privacy, consent, licences · materials and code are open',
         verdict: 'later',
         badges: ['materials', 'code'],
-        fb: 'Add a Closed Data Statement explaining why the data can’t be shared.',
+        fb: 'That can be fine. Justify it in a Closed Data Statement: why the data can’t be public and how others – or at least the journal – can access them. Unsure? Send a pre-submission inquiry.',
       },
       {
         label: 'Partly online, partly on my laptop',
@@ -247,8 +247,9 @@ export const QUESTIONS: Question[] = [
       },
       {
         label: 'Available on request',
+        sub: 'no particular reason',
         verdict: 'must',
-        fb: '“On request” isn’t enough. Deposit everything in a trusted repository.',
+        fb: '“On request” without an ethical or legal reason isn’t enough. Deposit everything in a trusted repository.',
       },
     ],
   },
