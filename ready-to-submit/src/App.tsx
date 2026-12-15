@@ -374,7 +374,7 @@ export default function App() {
         <a href={URLS.submissions} target="_blank" rel="noreferrer">
           Replication Research author guidelines
         </a>
-        . A quick self-check, not an editorial decision. Nothing you click is stored or sent.
+        . Nothing you click is stored or sent.
       </footer>
     </div>
   );
@@ -460,9 +460,6 @@ function Start({ onStart }: { onStart: () => void }) {
   return (
     <div className="mx-auto flex w-full max-w-[1060px] flex-1 flex-col items-center gap-10 px-4 py-10 sm:px-6 lg:flex-row lg:gap-16 lg:py-16">
       <div className="q-in flex-1">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[13px] font-semibold text-[var(--accent-deep)]">
-          Self-check for authors
-        </div>
         <h1 className="serif m-0 text-[clamp(44px,11vw,76px)] font-bold leading-[1] tracking-[-0.02em] text-[var(--ink)]">
           Ready to Submit<span className="text-[var(--accent)]">?</span>
         </h1>
