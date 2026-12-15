@@ -467,11 +467,6 @@ function Start({ onStart }: { onStart: () => void }) {
           A few quick questions – then you’ll know what your manuscript still needs for{' '}
           <b className="text-[var(--ink)]">Replication Research</b>.
         </p>
-        <div className="mt-5 flex flex-wrap gap-2 text-[14px] text-[var(--ink-soft)]">
-          <span className="pill">About 2 minutes</span>
-          <span className="pill">No scores</span>
-          <span className="pill">Nothing is stored</span>
-        </div>
         <button className="btn-primary mt-8 text-[18px]" onClick={onStart}>
           Start the check <ArrowRight size={20} />
         </button>
