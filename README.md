@@ -32,6 +32,12 @@ Ohne gültige Webhook-URL läuft die App im Demo-Modus: Quiz und Auswertung
 funktionieren normal, Leaderboard/Perzentil zeigen einen Hinweis, dass noch
 keine Verbindung besteht.
 
+## Ready to Submit?
+
+Ein zweites, eigenständiges Quiz für Autor:innen von [Replication Research](https://replicationresearch.org/): ein paar Multiple-Choice-Fragen und am Ende die Entscheidung „Ready“, „Not ready“, „Do a pre-submission inquiry“ oder „Out of scope“ – mit Badges.
+
+**Spielen:** https://lukasroeseler.github.io/os-quiz/ready-to-submit/ · Quellcode in [`ready-to-submit/`](ready-to-submit/)
+
 ## License
 
 Inhalte und Code in diesem Repository stehen unter
